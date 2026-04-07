@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Wrapper to run openenv from the project virtual environment.
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+if [ -x "$REPO_DIR/.venv/Scripts/openenv.exe" ]; then
+  exec "$REPO_DIR/.venv/Scripts/openenv.exe" "$@"
+fi
+
+if [ -x "$REPO_DIR/.venv/bin/openenv" ]; then
+  exec "$REPO_DIR/.venv/bin/openenv" "$@"
+fi
+
+echo "openenv executable not found in project venv." >&2
+echo "Install with: d:/New Rl Agent/.venv/Scripts/python.exe -m pip install openenv-core" >&2
+exit 1
